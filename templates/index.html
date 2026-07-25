@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Pulse — Web Audit Tool</title>
+  <meta name="description" content="Page Pulse audits any URL instantly. Get HTTP status, response time, SEO metadata, H1 count, missing alt texts, and word count in one clean report." />
+
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="/">
+      <div class="logo-icon">📡</div>
+      <span class="logo-text">Page Pulse</span>
+    </a>
+    <span class="header-badge">Web Audit Tool</span>
+  </header>
+  <main>
+
+    <section class="hero">
+      <div class="hero-tag">⚡ Instant URL Analysis</div>
+      <h1>Audit Any Page.<br/>Instantly.</h1>
+      <p>
+        Enter a URL and get a full health report — HTTP status, response time,
+        SEO metadata, H1 tags, missing alt texts, and word count in seconds.
+      </p>
+
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="url-input"
+          placeholder="https://example.com"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="URL to audit"
+        />
+        <button id="audit-btn" onclick="runAudit()">
+          <span id="btn-icon">🔍</span>
+          <span id="btn-text">Audit</span>
+        </button>
+      </div>
+
+      <!-- Preset Chips -->
+      <div class="presets">
+        <span>Try:</span>
+        <button class="preset-chip" onclick="setPreset('https://example.com')">example.com</button>
+        <button class="preset-chip" onclick="setPreset('https://python.org')">python.org</button>
+        <button class="preset-chip" onclick="setPreset('https://github.com')">github.com</button>
+        <button class="preset-chip" onclick="setPreset('https://news.ycombinator.com')">hackernews</button>
+      </div>
+    </section>
+
+    <div id="loading">
+      <div class="spinner"></div>
+      <p>Fetching and analysing page…</p>
+      <span class="loading-url" id="loading-url"></span>
+    </div>
+
+    <div id="error-box" role="alert">
+      <span class="error-icon">⚠️</span>
+      <div class="error-content">
+        <h4 id="error-title">Something went wrong</h4>
+        <p id="error-detail"></p>
+      </div>
+    </div>
+
+    <section id="report" aria-live="polite">
+
+      <!-- Report header: audited URL + timestamp -->
+      <div class="report-header">
+        <div class="report-url">
+          Audited: <a id="report-link" href="#" target="_blank" rel="noopener noreferrer" id="report-link-anchor">—</a>
+        </div>
+        <span id="report-timestamp" style="font-size:12px; color: var(--text-muted);"></span>
+      </div>
+
+      <div class="metrics-grid">
+
+        <!-- HTTP Status -->
+        <div class="card">
+          <div class="card-label">🔌 HTTP Status</div>
+          <div class="card-value" id="metric-status">—</div>
+          <div class="card-sub" id="metric-status-text"></div>
+        </div>
+
+        <!-- Response Time -->
+        <div class="card">
+          <div class="card-label">⚡ Response Time</div>
+          <div class="card-value" id="metric-time">—</div>
+          <div class="card-sub" id="metric-time-rating"></div>
+        </div>
+
+        <!-- Word Count -->
+        <div class="card">
+          <div class="card-label">📝 Word Count</div>
+          <div class="card-value" id="metric-words">—</div>
+          <div class="card-sub">visible words on page</div>
+        </div>
+
+        <!-- H1 Count -->
+        <div class="card">
+          <div class="card-label">📌 H1 Tags</div>
+          <div class="card-value" id="metric-h1">—</div>
+          <div class="card-sub" id="metric-h1-note"></div>
+        </div>
+
+      </div>
+
+      <!-- Page Title -->
+      <div class="detail-card">
+        <div class="detail-header">
+          <span class="detail-label">🏷️ Page Title</span>
+          <span class="badge" id="badge-title"></span>
+        </div>
+        <div class="detail-value" id="detail-title">—</div>
+      </div>
+
+      <!-- Meta Description -->
+      <div class="detail-card">
+        <div class="detail-header">
+          <span class="detail-label">📋 Meta Description</span>
+          <span class="badge" id="badge-meta"></span>
+        </div>
+        <div class="detail-value" id="detail-meta">—</div>
+      </div>
+
+      <!-- Images Missing Alt -->
+      <div class="detail-card">
+        <div class="detail-header">
+          <span class="detail-label">🖼️ Images Missing Alt Text</span>
+          <span class="badge" id="badge-alt"></span>
+        </div>
+        <div id="alt-section">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+
+    </section>
+    <!-- /report -->
+
+  </main>
+
+  <footer>
+    <p>
+      Built for <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">Digital Heroes Training Task</a>
+      &nbsp;·&nbsp; Page Pulse &copy; 2025
+    </p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
